@@ -19,14 +19,21 @@
         public string Id { get; set; }
 
         /// <summary>
+        /// De object identificator van het huisnummer adres.
+        /// </summary>
+        [JsonProperty(PropertyName = "objectId", Order = 2, Required = Required.DisallowNull)]
+        public string ObjectId { get; set;}
+
+        /// <summary>
         /// De URL die de details van de meest recente versie van het huisnummer waaraan het busnummer is gekoppeld weergeeft.
         /// </summary>
-        [JsonProperty(PropertyName = "detail", Order = 2, Required = Required.DisallowNull)]
+        [JsonProperty(PropertyName = "detail", Order = 3, Required = Required.DisallowNull)]
         public Uri Detail { get; set; }
 
         public AdresIsDeelVan(int objectId, Uri detail)
         {
             Id = OsloNamespaces.Adres.ToPuri(objectId.ToString());
+            ObjectId = objectId.ToString();
             Detail = detail;
         }
     }

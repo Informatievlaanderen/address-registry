@@ -70,12 +70,12 @@ namespace AddressRegistry.Api.Oslo.Address.V3.Detail
             var homonymAdditionsV2 = AddressMapper.GetHomonymAdditions(streetNameV2);
 
             var gemeenteV2 = new AdresHeeftGemeentenaam(
-                OsloNamespaces.Gemeente.ToPuri(municipalityV2.NisCode.ToString()),
+                municipalityV2.NisCode,
                 new Uri(string.Format(_responseOptions.Value.GemeenteDetailUrl, municipalityV2.NisCode)),
                 municipalityNamesV2.ToList());
 
             var straatV2 = new AdresHeeftStraatnaam(
-                OsloNamespaces.StraatNaam.ToPuri(streetNameV2.PersistentLocalId.ToString()),
+                streetNameV2.PersistentLocalId.ToString(),
                 new Uri(string.Format(_responseOptions.Value.StraatnaamDetailUrl, streetNameV2.PersistentLocalId)),
                 streetNameNamesV2.ToList(),
                 homonymAdditionsV2?.ToList());
@@ -83,7 +83,7 @@ namespace AddressRegistry.Api.Oslo.Address.V3.Detail
             var postInfoV2 = string.IsNullOrEmpty(addressV2.PostalCode)
                 ? null
                 : new AdresHeeftPostinfo(
-                    OsloNamespaces.Postinfo.ToPuri(addressV2.PostalCode),
+                    addressV2.PostalCode,
                     new Uri(string.Format(_responseOptions.Value.PostInfoDetailUrl, addressV2.PostalCode)));
 
             return new AddressDetailOsloV3Response(

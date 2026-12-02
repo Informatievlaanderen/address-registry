@@ -1,3 +1,10 @@
+## [6.4.13](https://github.com/informatievlaanderen/address-registry/compare/v6.4.12...v6.4.13) (2026-12-02)
+
+
+### Bug Fixes
+
+* **oslo:** bump common packages + add objectId ([cfa3184](https://github.com/informatievlaanderen/address-registry/commit/cfa31848acc3424fd33bc9666a3e8fdf3f876218))
+
 ## [6.4.12](https://github.com/informatievlaanderen/address-registry/compare/v6.4.11...v6.4.12) (2026-11-20)
 
 

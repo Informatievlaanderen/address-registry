@@ -1,3 +1,10 @@
+## [6.4.14](https://github.com/informatievlaanderen/address-registry/compare/v6.4.13...v6.4.14) (2026-12-03)
+
+
+### Bug Fixes
+
+* **oslo:** bump packages ([7d27274](https://github.com/informatievlaanderen/address-registry/commit/7d272740616d78ece465e12773659730144f25aa))
+
 ## [6.4.13](https://github.com/informatievlaanderen/address-registry/compare/v6.4.12...v6.4.13) (2026-12-02)
 
 

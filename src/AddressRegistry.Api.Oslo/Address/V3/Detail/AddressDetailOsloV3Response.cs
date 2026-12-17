@@ -225,13 +225,16 @@ namespace AddressRegistry.Api.Oslo.Address.V3.Detail
     /// </summary>
     public class AddressDetailOsloV3ResponseLinks
     {
-        [JsonProperty(PropertyName = "self", Required = Required.DisallowNull)]
+        [JsonProperty(PropertyName = "@type", Required = Required.DisallowNull, Order = 0)]
+        public string Type => "Links";
+
+        [JsonProperty(PropertyName = "self", Required = Required.DisallowNull, Order = 1)]
         public Link Self { get; set; }
 
-        [JsonProperty(PropertyName = "gebouweenheden", Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonProperty(PropertyName = "gebouweenheden", Required = Required.Default, NullValueHandling = NullValueHandling.Ignore, Order = 2)]
         public Link? Gebouweenheden { get; set; }
 
-        [JsonProperty(PropertyName = "percelen", Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+        [JsonProperty(PropertyName = "percelen", Required = Required.Default, NullValueHandling = NullValueHandling.Ignore, Order = 3)]
         public Link? Percelen { get; set; }
 
         public AddressDetailOsloV3ResponseLinks(
